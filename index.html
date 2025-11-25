@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembahasan Kisi-Kisi Ujian Madrasah Bahasa Indonesia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #2c3e50;
+            --bg: #ffffff;
+            --card-bg: #f8f9fa;
+            --sidebar-bg: #f1f3f4;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .dark-mode {
+            --primary: #3498db;
+            --secondary: #2980b9;
+            --accent: #e74c3c;
+            --light: #2c3e50;
+            --dark: #ecf0f1;
+            --text: #ecf0f1;
+            --bg: #1a1a2e;
+            --card-bg: #16213e;
+            --sidebar-bg: #0f3460;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--bg);
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Welcome Animation */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .welcome-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .welcome-content {
+            text-align: center;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 0.3s forwards;
+        }
+
+        .welcome-text {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .creator-text {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .loading-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: white;
+            border-radius: 4px;
+            animation: loading 2.5s ease-in-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes loading {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.3rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(15deg);
+        }
+
+        /* Main Layout */
+        .main-layout {
+            display: flex;
+            gap: 25px;
+            margin: 25px 0;
+            min-height: calc(100vh - 140px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex: 0 0 320px;
+            background-color: var(--sidebar-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            position: sticky;
+            top: 100px;
+            height: calc(100vh - 140px);
+            overflow-y: auto;
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .sidebar-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background-color: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.8rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem 1.2rem;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            border-left-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background-color: rgba(44, 62, 80, 0.1);
+            border-left-color: var(--primary);
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-number {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            min-width: 0; /* Prevent flex item overflow */
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem;
+            border-radius: var(--radius);
+            margin-bottom: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            animation: fadeIn 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .welcome-section h1 {
+            margin-bottom: 1.2rem;
+            font-size: 2.5rem;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .welcome-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+            line-height: 1.8;
+        }
+
+        .section-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            transition: var(--transition);
+            animation: slideUp 0.6s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .section-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+        }
+
+        .section-title i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        .indicators-container {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .indicator-card {
+            background-color: var(--bg);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            transition: var(--transition);
+            border-left: 6px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .indicator-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .indicator-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transform: translateY(-5px);
+        }
+
+        .indicator-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .indicator-number {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            background-color: rgba(44, 62, 80, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .indicator-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .indicator-content {
+            margin-top: 1.5rem;
+        }
+
+        .indicator-content p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .indicator-content ul, .indicator-content ol {
+            padding-left: 1.8rem;
+            margin: 1rem 0;
+        }
+
+        .indicator-content li {
+            margin-bottom: 0.8rem;
+            line-height: 1.7;
+        }
+
+        .tip-box {
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .tip-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .example-box {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .example-title {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 2rem 0;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99;
+            font-size: 1.3rem;
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+        }
+
+        .creator {
+            margin-top: 1rem;
+            font-style: italic;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-layout {
+                gap: 20px;
+            }
+            
+            .sidebar {
+                flex: 0 0 280px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .main-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+                height: auto;
+                margin-bottom: 1.5rem;
+                padding: 1.5rem;
+            }
+
+            .nav-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 0.8rem;
+            }
+
+            .nav-item {
+                margin-bottom: 0;
+            }
+
+            .nav-link {
+                text-align: left;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                padding: 1rem;
+            }
+
+            .nav-link:hover, .nav-link.active {
+                border-left: none;
+                border-bottom-color: var(--primary);
+                transform: translateY(-3px);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .welcome-text {
+                font-size: 3rem;
+            }
+
+            .welcome-section {
+                padding: 2rem;
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-card {
+                padding: 2rem;
+            }
+
+            .indicator-card {
+                padding: 1.5rem;
+            }
+
+            .indicator-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-list {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .welcome-text {
+                font-size: 2.5rem;
+            }
+
+            .welcome-section {
+                padding: 1.5rem;
+            }
+
+            .welcome-section h1 {
+                font-size: 1.7rem;
+            }
+
+            .welcome-section p {
+                font-size: 1.1rem;
+            }
+
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .indicator-card {
+                padding: 1.2rem;
+            }
+
+            .indicator-title {
+                font-size: 1.2rem;
+            }
+
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+            }
+
+            .scroll-top {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--card-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Animation -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-content">
+            <div class="welcome-text">Welcome!</div>
+            <div class="creator-text">Dibuat oleh Gishan R.A</div>
+            <center>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            </center>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    Kisi-Kisi Bahasa Indonesia
+                </div>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-list-ol"></i>
+                        Daftar Pembahasan
+                    </h3>
+                </div>
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-box" id="searchBox" placeholder="Cari indikator...">
+                </div>
+                <ul class="nav-list" id="navList">
+                    <!-- Navigation items will be generated by JavaScript -->
+                </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Welcome Section -->
+                <section class="welcome-section" id="welcome">
+                    <h1>Pembahasan Kisi-Kisi Bahasa Indonesia Kelas X</h1>
+                </section>
+
+                <!-- Content sections will be generated by JavaScript -->
+                <div id="contentContainer"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Pembahasan Kisi-Kisi Bahasa Indonesia Kelas X</p>
+            <p class="creator">Dibuat oleh Gishan R.A</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data lengkap untuk konten kisi-kisi
+        const kisiKisiData = [
+            {
+                category: "A. Teks Laporan Hasil Observasi (LHO) – Nomor 1–10",
+                icon: "fas fa-file-alt",
+                indicators: [
+                    {
+                        number: 1,
+                        title: "Mengidentifikasi Struktur LHO (uraian kondisi, aktivitas, masalah)",
+                        content: `
+                            <p><strong>Struktur LHO terdiri dari:</strong></p>
+                            <ul>
+                                <li><strong>Pernyataan umum</strong> → definisi objek secara umum.</li>
+                                <li><strong>Deskripsi bagian</strong> → rincian kondisi, aktivitas, ciri fisik, perilaku.</li>
+                                <li><strong>Deskripsi manfaat</strong> → kegunaan bagi manusia/lingkungan.</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Cara menjawab soal:</div>
+                                <ul>
+                                    <li>Pilih kalimat yang <em>menjelaskan keadaan objek</em> → itu bagian <strong>kondisi</strong>.</li>
+                                    <li>Pilih kalimat yang menyebut <em>apa yang dilakukan objek</em> → itu <strong>aktivitas</strong>.</li>
+                                    <li>Pilih kalimat yang menjelaskan <em>hambatan, kendala, kerusakan, ancaman</em> → itu <strong>masalah</strong>.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-list"></i> Contoh cuplikan & identifikasi:</div>
+                                <ul>
+                                    <li>“Sungai itu kini tercemar limbah rumah tangga.” → <strong>masalah</strong></li>
+                                    <li>“Burung Merpati memiliki sayap yang lebar.” → <strong>kondisi</strong></li>
+                                    <li>“Kelelawar keluar sarang saat malam hari.” → <strong>aktivitas</strong></li>
+                                </ul>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 2,
+                        title: "Menentukan Simpulan / Pernyataan Umum",
+                        content: `
+                            <p>Ini bagian paling awal teks, isinya <strong>gambaran umum</strong> tentang objek observasi.</p>
+                            
+                            <p><strong>Ciri-ciri pernyataan umum:</strong></p>
+                            <ul>
+                                <li>Tidak detail</li>
+                                <li>Berisi definisi</li>
+                                <li>Menjelaskan objek secara global</li>
+                            </ul>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-quote-right"></i> Contoh:</div>
+                                <p>“Harimau Sumatra adalah salah satu hewan endemik Indonesia yang terancam punah.”</p>
+                                <p>Kalau ada paragraf seperti ini, itu <strong>pernyataan umum</strong>.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 3,
+                        title: "Menganalisis Dampak Jika Paragraf Dihilangkan",
+                        content: `
+                            <p><strong>Soal HOTS.</strong> Tujuannya menilai pemahaman struktur.</p>
+                            
+                            <p><strong>Jika paragraf hilang, tanyakan:</strong></p>
+                            <ul>
+                                <li>Struktur apa yang hilang?</li>
+                                <li>Apakah teks masih berfungsi sebagai LHO?</li>
+                                <li>Apakah informasi menjadi tidak lengkap?</li>
+                            </ul>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-exclamation-circle"></i> Contoh:</div>
+                                <p>Jika <em>deskripsi manfaat</em> dihapus → teks tidak menjelaskan kemanfaatan objek → struktur tidak lengkap.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 4,
+                        title: "Menentukan Fungsi Kalimat Definisi",
+                        content: `
+                            <p><strong>Kalimat definisi berfungsi:</strong></p>
+                            <ul>
+                                <li>Menjelaskan apa itu objek</li>
+                                <li>Membedakan dengan objek lain</li>
+                                <li>Menegaskan identitas objek</li>
+                            </ul>
+                            
+                            <p><strong>Ciri kalimat definisi:</strong></p>
+                            <ul>
+                                <li>Ada kata: <em>adalah, merupakan, yakni, sejenis</em></li>
+                                <li>Isi objektif (bukan opini)</li>
+                            </ul>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-quote-right"></i> Contoh:</div>
+                                <p>“Lumba-lumba adalah mamalia laut yang cerdas.” → definisi + fungsi memperjelas objek.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 5,
+                        title: "Mengidentifikasi Verba Keadaan",
+                        content: `
+                            <p>Verba keadaan = kata kerja yang menjelaskan <strong>kondisi</strong>, bukan aksi.</p>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-list"></i> Contoh:</div>
+                                <ul>
+                                    <li>adalah</li>
+                                    <li>merupakan</li>
+                                    <li>tampak</li>
+                                    <li>terlihat</li>
+                                    <li>terletak</li>
+                                    <li>berada</li>
+                                </ul>
+                            </div>
+                            
+                            <p>Biasanya muncul pada deskripsi bagian.</p>
+                        `
+                    },
+                    {
+                        number: 6,
+                        title: "Mengidentifikasi Verba Pengelompok",
+                        content: `
+                            <p>Verba yang memberi tahu <strong>penggolongan objek</strong>.</p>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-list"></i> Contoh:</div>
+                                <ul>
+                                    <li>terdiri atas</li>
+                                    <li>dikelompokkan menjadi</li>
+                                    <li>digolongkan</li>
+                                    <li>termasuk</li>
+                                </ul>
+                            </div>
+                            
+                            <p>Soal biasanya: “Kalimat berikut yang mengandung verba pengelompok adalah …”</p>
+                        `
+                    },
+                    {
+                        number: 7,
+                        title: "Menyunting Kalimat Tidak Efektif",
+                        content: `
+                            <p><strong>Kalimat tidak efektif biasanya:</strong></p>
+                            <ul>
+                                <li>Bertele-tele</li>
+                                <li>Pleonasme (kata ganda tidak perlu)</li>
+                                <li>Tidak baku</li>
+                                <li>Subjek ganda</li>
+                                <li>Mengandung ambiguitas</li>
+                            </ul>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-edit"></i> Contoh:</div>
+                                <p><strong>Salah:</strong> “Sungai itu adalah sungai yang besar sekali ukurannya.”</p>
+                                <p><strong>Perbaikan:</strong> “Sungai itu sangat besar.”</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 8,
+                        title: "Menentukan Bagian Struktur dari Kutipan",
+                        content: `
+                            <p>Kamu harus lihat <strong>isi</strong> setiap kutipan.</p>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Panduan:</div>
+                                <ul>
+                                    <li>Jika menjelaskan bagian-bagian objek → <strong>deskripsi bagian</strong></li>
+                                    <li>Jika menjelaskan manfaat → <strong>deskripsi manfaat</strong></li>
+                                    <li>Jika pengenalan objek → <strong>pernyataan umum</strong></li>
+                                </ul>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 9,
+                        title: "Melengkapi Bagian Rumpang",
+                        content: `
+                            <p>Biasanya paragraf yang hilang harus:</p>
+                            <ul>
+                                <li>Sesuai konteks</li>
+                                <li>Sesuai struktur</li>
+                                <li>Bahasanya objektif</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Tips:</div>
+                                <p>Kasih kalimat yang logis dan "nyambung" dengan paragraf sebelumnya.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 10,
+                        title: "Menjelaskan Alasan Kutipan Termasuk Deskripsi Manfaat",
+                        content: `
+                            <p><strong>Deskripsi manfaat berisi:</strong></p>
+                            <ul>
+                                <li>Fungsi objek</li>
+                                <li>Keuntungan bagi manusia/lingkungan</li>
+                                <li>Dampak positif keberadaan objek</li>
+                            </ul>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-quote-right"></i> Contoh kutipan:</div>
+                                <p>“Terumbu karang bermanfaat sebagai pelindung pantai dari abrasi.”</p>
+                                <p>→ jelas ini <strong>deskripsi manfaat</strong>.</p>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                category: "B. Teks Anekdot – Nomor 11–17",
+                icon: "fas fa-laugh",
+                indicators: [
+                    {
+                        number: 11,
+                        title: "Mengidentifikasi Karakter Tokoh",
+                        content: `
+                            <p>Karakter bisa dilihat dari:</p>
+                            <ul>
+                                <li>cara bicara</li>
+                                <li>tindakan</li>
+                                <li>respon terhadap masalah</li>
+                                <li>humor / kelucuan</li>
+                            </ul>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-users"></i> Contoh karakter dalam anekdot:</div>
+                                <ul>
+                                    <li>polos</li>
+                                    <li>cerdik</li>
+                                    <li>konyol</li>
+                                    <li>kritis</li>
+                                    <li>malas</li>
+                                </ul>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 12,
+                        title: "Menentukan Latar Peristiwa",
+                        content: `
+                            <p><strong>Latar mencakup:</strong></p>
+                            <ul>
+                                <li><strong>Tempat:</strong> kantor, sekolah, rumah sakit</li>
+                                <li><strong>Waktu:</strong> pagi, istirahat, masa pandemi</li>
+                                <li><strong>Sosial:</strong> budaya, kebiasaan, situasi layanan publik</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Tips:</div>
+                                <p>Kamu harus membaca konteks dari dialog.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 13,
+                        title: "Menilai Pernyataan yang Tidak Sesuai Isi",
+                        content: `
+                            <p><strong>Jenis soal umum:</strong> "Pernyataan yang tidak sesuai adalah…"</p>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Teknik:</div>
+                                <ul>
+                                    <li>Gunakan metode <em>true–false mapping</em></li>
+                                    <li>Coret kalimat yang benar</li>
+                                    <li>Sisakan yang salah/tidak terdapat di teks</li>
+                                </ul>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 14,
+                        title: "Menentukan Unsur Kelucuan",
+                        content: `
+                            <p><strong>Unsur kelucuan muncul dari:</strong></p>
+                            <ul>
+                                <li>ketidaksesuaian harapan–kenyataan</li>
+                                <li>kesalahpahaman</li>
+                                <li>sindiran</li>
+                                <li>ironi</li>
+                                <li>respons tokoh yang berlebihan</li>
+                            </ul>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-smile"></i> Contoh:</div>
+                                <p>pegawai dinas tidur saat jam kerja → lucu karena ironis.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 15,
+                        title: "Menentukan Urutan Struktur Anekdot",
+                        content: `
+                            <p><strong>Struktur lengkap:</strong></p>
+                            <ol>
+                                <li><strong>Abstrak</strong> → gambaran awal</li>
+                                <li><strong>Orientasi</strong> → latar belakang</li>
+                                <li><strong>Krisis</strong> → masalah puncak</li>
+                                <li><strong>Reaksi</strong> → penyelesaian</li>
+                                <li><strong>Koda</strong> → pesan penutup</li>
+                            </ol>
+                            
+                            <p>Soal biasanya menyuruh lo menyusun potongan paragraf.</p>
+                        `
+                    },
+                    {
+                        number: 16,
+                        title: "Menafsirkan Makna Tersirat",
+                        content: `
+                            <p><strong>Yang dicari:</strong></p>
+                            <ul>
+                                <li>kritik</li>
+                                <li>pesan moral</li>
+                                <li>tujuan sindiran</li>
+                                <li>pendidikan karakter</li>
+                            </ul>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-eye"></i> Contoh makna tersirat:</div>
+                                <p>"Pelayanan publik sering lambat." (meski tidak ditulis langsung)</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 17,
+                        title: "Mengidentifikasi Konjungsi Waktu",
+                        content: `
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-list"></i> Contoh:</div>
+                                <ul>
+                                    <li>ketika</li>
+                                    <li>kemudian</li>
+                                    <li>sebelum</li>
+                                    <li>sesudah</li>
+                                    <li>setelah itu</li>
+                                    <li>pada akhirnya</li>
+                                    <li>suatu hari</li>
+                                </ul>
+                            </div>
+                            
+                            <p>Digunakan untuk membangun alur.</p>
+                        `
+                    }
+                ]
+            },
+            {
+                category: "C. Teks Eksposisi – Nomor 18–24",
+                icon: "fas fa-chart-line",
+                indicators: [
+                    {
+                        number: 18,
+                        title: "Menentukan Topik Teks",
+                        content: `
+                            <p>Topik = pokok bahasan yang bersifat umum.</p>
+                            
+                            <p><strong>Ciri topik:</strong></p>
+                            <ul>
+                                <li>1–3 kata</li>
+                                <li>tidak mendetail</li>
+                                <li>mencakup seluruh isi</li>
+                            </ul>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-tag"></i> Contoh:</div>
+                                <p>"Dampak Plastik" → <strong>topik</strong></p>
+                                <p>"Dampak sampah plastik mikro pada ekosistem laut" → sudah terlalu spesifik.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 19,
+                        title: "Mengidentifikasi Sisi Positif",
+                        content: `
+                            <p>Eksposisi sering membahas kelebihan/keuntungan fenomena.</p>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-plus-circle"></i> Contoh sisi positif:</div>
+                                <ul>
+                                    <li>Hemat energi</li>
+                                    <li>Mengurangi sampah</li>
+                                    <li>Meningkatkan literasi</li>
+                                </ul>
+                            </div>
+                            
+                            <p>Lo harus pilih kalimat yang bernada <strong>positif</strong>.</p>
+                        `
+                    },
+                    {
+                        number: 20,
+                        title: "Menentukan Isi Pokok Paragraf",
+                        content: `
+                            <p>Isi pokok adalah:</p>
+                            <ul>
+                                <li>gagasan utama</li>
+                                <li>ide yang mengikat semua kalimat penjelas</li>
+                            </ul>
+                            
+                            <p><strong>Biasanya ada di:</strong></p>
+                            <ul>
+                                <li>awal paragraf</li>
+                                <li>akhir paragraf</li>
+                                <li>kadang tersirat (HOTS)</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        number: 21,
+                        title: "Menggunakan Kata Ganti Penunjuk",
+                        content: `
+                            <p>Kata tunjuk penting dalam eksposisi:</p>
+                            
+                            <div class="tip-box">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <th style="padding: 8px; border: 1px solid var(--primary); text-align: left;">Kata</th>
+                                        <th style="padding: 8px; border: 1px solid var(--primary); text-align: left;">Fungsinya</th>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--primary);">ini</td>
+                                        <td style="padding: 8px; border: 1px solid var(--primary);">dekat</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--primary);">itu</td>
+                                        <td style="padding: 8px; border: 1px solid var(--primary);">jauh</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--primary);">tersebut</td>
+                                        <td style="padding: 8px; border: 1px solid var(--primary);">merujuk ke objek di kalimat/pembahasan sebelumnya</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--primary);">demikian</td>
+                                        <td style="padding: 8px; border: 1px solid var(--primary);">merangkum ide sebelumnya</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 22,
+                        title: "Mengenali Struktur Eksposisi",
+                        content: `
+                            <p><strong>Struktur lengkap:</strong></p>
+                            <ol>
+                                <li><strong>Tesis</strong> → pendapat awal</li>
+                                <li><strong>Argumentasi</strong> → alasan/fakta/data</li>
+                                <li><strong>Penegasan ulang</strong> → kesimpulan</li>
+                            </ol>
+                            
+                            <p>Soal akan menampilkan paragraf → kamu tentukan bagian mana.</p>
+                        `
+                    },
+                    {
+                        number: 23,
+                        title: "Membedakan Fakta & Opini",
+                        content: `
+                            <p><strong>Fakta:</strong></p>
+                            <ul>
+                                <li>dapat dibuktikan</li>
+                                <li>berbentuk angka, data, statistik</li>
+                                <li>objektif</li>
+                            </ul>
+                            
+                            <p><strong>Opini:</strong></p>
+                            <ul>
+                                <li>pendapat</li>
+                                <li>subjektif</li>
+                                <li>memakai kata: sebaiknya, tampaknya, menurut saya</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        number: 24,
+                        title: "Menafsirkan Isi Teks",
+                        content: `
+                            <p><strong>Soal HOTS:</strong></p>
+                            <p>Pertanyakan:</p>
+                            <ul>
+                                <li>Kenapa penulis menulis ini?</li>
+                                <li>Pesan apa yang mau disampaikan?</li>
+                                <li>Apa maksud tersiratnya?</li>
+                            </ul>
+                        `
+                    }
+                ]
+            },
+            {
+                category: "D. Hikayat & Teks Sastra – Nomor 25–30",
+                icon: "fas fa-book-open",
+                indicators: [
+                    {
+                        number: 25,
+                        title: "Mengidentifikasi Tokoh & Kemampuannya",
+                        content: `
+                            <p>Tokoh hikayat biasanya:</p>
+                            <ul>
+                                <li>bijaksana</li>
+                                <li>kuat/sakti</li>
+                                <li>dermawan</li>
+                                <li>pemberani</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Tugas lo:</div>
+                                <p>mencocokkan kemampuan tokoh dari cuplikan.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 26,
+                        title: "Membedakan Peran Tokoh",
+                        content: `
+                            <p><strong>Jenis soal:</strong> "Yang bukan tugas tokoh A adalah…"</p>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Teknik:</div>
+                                <ol>
+                                    <li>Pahami peran utama tokoh</li>
+                                    <li>Cocokkan tindakan</li>
+                                    <li>Coret tindakan yang tidak pernah dilakukan</li>
+                                </ol>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 27,
+                        title: "Menemukan Isi Pokok Hikayat",
+                        content: `
+                            <p>Isi pokok adalah kejadian inti.</p>
+                            
+                            <div class="example-box">
+                                <div class="example-title"><i class="fas fa-bookmark"></i> Contoh:</div>
+                                <ul>
+                                    <li>"Pangeran menyelamatkan putri"</li>
+                                    <li>"Raksasa mengacaukan desa"</li>
+                                </ul>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 28,
+                        title: "Menentukan Nilai Moral",
+                        content: `
+                            <p><strong>Nilai moral umum:</strong></p>
+                            <ul>
+                                <li>kejujuran</li>
+                                <li>kesabaran</li>
+                                <li>keberanian</li>
+                                <li>tanggung jawab</li>
+                                <li>rendah hati</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        number: 29,
+                        title: "Menentukan Nilai Kehidupan (Sosial/Moral/Religius)",
+                        content: `
+                            <p><strong>Nilai sosial:</strong></p>
+                            <ul>
+                                <li>gotong royong</li>
+                                <li>toleransi</li>
+                            </ul>
+                            
+                            <p><strong>Nilai moral:</strong></p>
+                            <ul>
+                                <li>jujur</li>
+                                <li>disiplin</li>
+                            </ul>
+                            
+                            <p><strong>Nilai religius:</strong></p>
+                            <ul>
+                                <li>ikhlas</li>
+                                <li>tawakal</li>
+                                <li>syukur</li>
+                            </ul>
+                        `
+                    },
+                    {
+                        number: 30,
+                        title: "Menentukan Unsur Dominan",
+                        content: `
+                            <p><strong>Yang dicari:</strong></p>
+                            <ul>
+                                <li>tokoh</li>
+                                <li>alur</li>
+                                <li>latar</li>
+                                <li>tema</li>
+                                <li>amanat</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Tips:</div>
+                                <p>Pilih unsur yang paling menonjol dalam cuplikan.</p>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                category: "E. Benar/Salah — Teks Faktual & Visual – Nomor 31–35",
+                icon: "fas fa-check-circle",
+                indicators: [
+                    {
+                        number: 31,
+                        title: "Menentukan Kebenaran Pernyataan dari Teks Eksposisi",
+                        content: `
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Teknik:</div>
+                                <ul>
+                                    <li>Baca teks cepat</li>
+                                    <li>Tandai data penting</li>
+                                    <li>Cocokkan dengan pernyataan</li>
+                                </ul>
+                                <p>Jika sama → benar<br>Jika bertentangan → salah</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 32,
+                        title: "Menilai Penggunaan Majas dalam Anekdot",
+                        content: `
+                            <p>Anekdot sering memakai majas:</p>
+                            <ul>
+                                <li>hiperbola</li>
+                                <li>ironi</li>
+                                <li>personifikasi</li>
+                                <li>metafora</li>
+                                <li>satire</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Tugas:</div>
+                                <p>Kamu harus memastikan: apakah benar majas itu dipakai atau tidak.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 33,
+                        title: "Menafsirkan Pesan Moral dalam Infografis",
+                        content: `
+                            <p>Infografis biasanya menampilkan:</p>
+                            <ul>
+                                <li>data perilaku</li>
+                                <li>grafik</li>
+                                <li>persentase</li>
+                                <li>tren</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Tugas:</div>
+                                <p>Lo harus ambil pesan moral yang menguatkan isi data.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 34,
+                        title: "Menentukan Kebenaran dari Data Visual (Cyberbullying)",
+                        content: `
+                            <p><strong>Yang ditanya biasanya:</strong></p>
+                            <ul>
+                                <li>data persentase</li>
+                                <li>tren naik/turun</li>
+                                <li>perbandingan antar kelompok</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Tips:</div>
+                                <p>Harus fokus lihat angka dan judul grafik.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 35,
+                        title: "Menafsirkan Nilai Moral Tokoh dalam Hikayat",
+                        content: `
+                            <p><strong>Ciri nilai moral:</strong></p>
+                            <ul>
+                                <li>membantu</li>
+                                <li>peduli</li>
+                                <li>setia</li>
+                                <li>rela berkorban</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Cara:</div>
+                                <p>Baca tindakan tokoh → tentukan nilai moralnya.</p>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                category: "F. PG Kompleks (Jawaban Lebih dari 1) – Nomor 36–40",
+                icon: "fas fa-tasks",
+                indicators: [
+                    {
+                        number: 36,
+                        title: "Menentukan Simpulan Benar dari Teks LHO",
+                        content: `
+                            <p>Dalam PG kompleks:</p>
+                            <ul>
+                                <li>pilih <strong>lebih dari satu</strong> simpulan</li>
+                                <li>biasanya 2–3 pernyataan tepat</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Teknik:</div>
+                                <ul>
+                                    <li>cocokkan fakta</li>
+                                    <li>hindari simpulan yang terlalu luas</li>
+                                </ul>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 37,
+                        title: "Menilai Kritik Sosial dalam Anekdot",
+                        content: `
+                            <p><strong>Kritik sosial biasanya tentang:</strong></p>
+                            <ul>
+                                <li>pelayanan publik buruk</li>
+                                <li>korupsi</li>
+                                <li>ketidakadilan</li>
+                                <li>budaya malas</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Tugas:</div>
+                                <p>Kamu harus pilih <strong>semua</strong> pernyataan yang sesuai.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 38,
+                        title: "Membedakan Fakta & Opini (lebih dari satu benar)",
+                        content: `
+                            <p>Fakta bisa lebih dari satu, opini bisa lebih dari satu juga.</p>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Tugas:</div>
+                                <p>Lo harus pilih <strong>semua</strong> fakta.</p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 39,
+                        title: "Menentukan Hubungan Sebab-Akibat",
+                        content: `
+                            <p><strong>Jenis soal:</strong> "Pernyataan yang merupakan hubungan sebab-akibat adalah…"</p>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Tugas:</div>
+                                <p>Lo pilih semua yang menunjukkan:</p>
+                                <p><strong>Sebab → akibat</strong><br><strong>Karena → maka</strong></p>
+                            </div>
+                        `
+                    },
+                    {
+                        number: 40,
+                        title: "Menafsirkan Data Grafik atau Diagram",
+                        content: `
+                            <p><strong>Harus mampu:</strong></p>
+                            <ul>
+                                <li>membaca nilai</li>
+                                <li>membandingkan</li>
+                                <li>melihat tren</li>
+                                <li>mengambil simpulan</li>
+                            </ul>
+                            
+                            <div class="tip-box">
+                                <div class="tip-title"><i class="fas fa-lightbulb"></i> Info:</div>
+                                <p>Biasanya ada 2–3 jawaban benar.</p>
+                            </div>
+                        `
+                    }
+                ]
+            }
+        ];
+
+        // DOM Elements
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
+        const themeToggle = document.getElementById('themeToggle');
+        const searchBox = document.getElementById('searchBox');
+        const navList = document.getElementById('navList');
+        const contentContainer = document.getElementById('contentContainer');
+        const scrollTop = document.getElementById('scrollTop');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide welcome overlay after 3 seconds
+            setTimeout(() => {
+                welcomeOverlay.classList.add('hidden');
+            }, 3000);
+
+            generateNavigation();
+            generateContent();
+            setupEventListeners();
+            
+            // Set initial theme based on user preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.body.classList.add('dark-mode');
+                updateThemeIcon();
+            }
+        });
+
+        // Generate navigation menu
+        function generateNavigation() {
+            let navHTML = '';
+            
+            kisiKisiData.forEach(section => {
+                section.indicators.forEach(indicator => {
+                    navHTML += `
+                        <li class="nav-item">
+                            <a href="#indicator-${indicator.number}" class="nav-link" data-number="${indicator.number}">
+                                <span class="nav-number">${indicator.number}</span>
+                                <span class="nav-text">${indicator.title.substring(0, 45)}${indicator.title.length > 45 ? '...' : ''}</span>
+                            </a>
+                        </li>
+                    `;
+                });
+            });
+            
+            navList.innerHTML = navHTML;
+        }
+
+        // Generate content sections
+        function generateContent() {
+            let contentHTML = '';
+            
+            kisiKisiData.forEach(section => {
+                contentHTML += `
+                    <section class="section-card">
+                        <h2 class="section-title">
+                            <i class="${section.icon}"></i>
+                            ${section.category}
+                        </h2>
+                        <div class="indicators-container">
+                `;
+                
+                section.indicators.forEach(indicator => {
+                    contentHTML += `
+                        <div class="indicator-card" id="indicator-${indicator.number}">
+                            <div class="indicator-header">
+                                <div class="indicator-number">${indicator.number}</div>
+                                <div class="indicator-title">${indicator.title}</div>
+                            </div>
+                            <div class="indicator-content">${indicator.content}</div>
+                        </div>
+                    `;
+                });
+                
+                contentHTML += `
+                        </div>
+                    </section>
+                `;
+            });
+            
+            contentContainer.innerHTML = contentHTML;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Search functionality
+            searchBox.addEventListener('input', filterIndicators);
+            
+            // Scroll to top button
+            window.addEventListener('scroll', toggleScrollTop);
+            scrollTop.addEventListener('click', scrollToTop);
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (window.innerWidth <= 992) {
+                            sidebar.style.display = 'none';
+                        }
+                    }
+                });
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 992 && 
+                    !sidebar.contains(e.target) && 
+                    e.target !== mobileMenuBtn && 
+                    !mobileMenuBtn.contains(e.target)) {
+                    sidebar.style.display = 'none';
+                }
+            });
+        }
+
+        // Toggle between light and dark mode
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            updateThemeIcon();
+            
+            // Save preference to localStorage
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+        }
+
+        // Update theme icon based on current mode
+        function updateThemeIcon() {
+            const icon = themeToggle.querySelector('i');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            if (sidebar.style.display === 'block') {
+                sidebar.style.display = 'none';
+            } else {
+                sidebar.style.display = 'block';
+            }
+        }
+
+        // Filter indicators based on search input
+        function filterIndicators() {
+            const searchTerm = searchBox.value.toLowerCase();
+            const navItems = document.querySelectorAll('.nav-item');
+            const indicators = document.querySelectorAll('.indicator-card');
+            let hasResults = false;
+            
+            navItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                    hasResults = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            indicators.forEach(indicator => {
+                const text = indicator.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    indicator.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    indicator.style.display = 'none';
+                }
+            });
+            
+            // Show message if no results
+            if (!hasResults && searchTerm) {
+                if (!document.getElementById('noResults')) {
+                    const noResults = document.createElement('div');
+                    noResults.id = 'noResults';
+                    noResults.textContent = 'Tidak ada hasil yang ditemukan';
+                    noResults.style.textAlign = 'center';
+                    noResults.style.padding = '2rem';
+                    noResults.style.color = 'var(--text)';
+                    noResults.style.opacity = '0.7';
+                    contentContainer.appendChild(noResults);
+                }
+            } else {
+                const noResults = document.getElementById('noResults');
+                if (noResults) noResults.remove();
+            }
+        }
+
+        // Toggle scroll to top button visibility
+        function toggleScrollTop() {
+            if (window.pageYOffset > 400) {
+                scrollTop.classList.add('active');
+            } else {
+                scrollTop.classList.remove('active');
+            }
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Load saved theme preference
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedDarkMode = localStorage.getItem('darkMode');
+            if (savedDarkMode === 'true') {
+                document.body.classList.add('dark-mode');
+                updateThemeIcon();
+            }
+        });
+    </script>
+</body>
+</html>
